@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Source Sans 3', 'Source Sans 3 Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant', 'Cormorant Fallback', ui-serif, Georgia, serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Palette: bandana black, ivory print, mimosa plum (the bark's dye color), dusty rose, ash gray */
+:root {
+  color-scheme: dark;
+  --background: #0b0a0a;
+  --foreground: #efe8dc;
+  --card: #141212;
+  --card-foreground: #efe8dc;
+  --popover: #141212;
+  --popover-foreground: #efe8dc;
+  --primary: #7a2a4f;
+  --primary-foreground: #efe8dc;
+  --secondary: #1c1918;
+  --secondary-foreground: #efe8dc;
+  --muted: #1c1918;
+  --muted-foreground: #a8a198;
+  --accent: #d9a3bd;
+  --accent-foreground: #0b0a0a;
+  --destructive: #d9a3bd;
+  --border: rgba(239, 232, 220, 0.16);
+  --input: rgba(239, 232, 220, 0.16);
+  --ring: #d9a3bd;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  .bg-paisley {
+    background-image: url('/images/paisley-tile.png');
+    background-size: 420px 420px;
+    background-repeat: repeat;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-2 {
+    animation-delay: 0.15s;
+  }
+  .rise-3 {
+    animation-delay: 0.3s;
+  }
+  .rise-4 {
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
