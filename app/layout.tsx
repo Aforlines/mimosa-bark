@@ -1,10 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant, Source_Sans_3 } from 'next/font/google'
+import { Cormorant_Garamond } from 'next/font/google'
 import './globals.css'
 
-const _cormorant = Cormorant({ subsets: ['latin'], weight: ['500', '600', '700'] })
-const _sourceSans = Source_Sans_3({ subsets: ['latin'] })
+const _cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mimosabarkusa.org'),
